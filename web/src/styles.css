@@ -2093,3 +2093,125 @@ ol.list {
   background: var(--accent-soft);
   font-weight: 600;
 }
+
+/* Magic: sparks when a Wizard is played and when a trick is taken, and a shimmer on Wizards. */
+.sparks {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.spark {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border-radius: 50%;
+  background: var(--spark, #f2c94c);
+  box-shadow:
+    0 0 6px 1px var(--spark-glow, rgb(242 201 76 / 0.8)),
+    0 0 2px #fff;
+  opacity: 0;
+  animation: spark-fly 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) var(--delay) forwards;
+}
+
+/* Four-pointed stars among the round sparks. */
+.spark.spark-star {
+  width: calc(var(--size) * 2.2);
+  height: calc(var(--size) * 2.2);
+  margin: calc(var(--size) * -1.1) 0 0 calc(var(--size) * -1.1);
+  border-radius: 0;
+  background: var(--spark-star, #ffcf33);
+  box-shadow: none;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 0 3px var(--spark-glow, rgb(242 201 76 / 0.9)));
+}
+
+.sparks-magic .spark:nth-child(odd) {
+  --spark: #c99bff;
+  --spark-glow: rgb(170 110 255 / 0.85);
+}
+.sparks-magic .spark-star {
+  --spark-star: #a35cff;
+  --spark-glow: rgb(190 140 255 / 0.95);
+}
+
+@keyframes spark-fly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1) rotate(90deg);
+  }
+}
+
+/* The sparks fly beyond the "+1" badge, from its middle. */
+.trick-taken .sparks {
+  z-index: -1;
+}
+
+/* A Wizard on the table glows with a slow purple pulse. */
+.trick-card.trick-wizard .card {
+  animation: wizard-glow 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes wizard-glow {
+  from {
+    box-shadow:
+      0 1px 3px rgb(0 0 0 / 0.25),
+      0 0 8px rgb(170 110 255 / 0.45);
+  }
+  to {
+    box-shadow:
+      0 1px 3px rgb(0 0 0 / 0.25),
+      0 0 18px 2px rgb(170 110 255 / 0.85);
+  }
+}
+
+/* A light sweeps over every Wizard now and then, in the hand and on the table. */
+.card-wizard::before {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgb(255 255 255 / 0.65) 50%,
+    transparent 60%
+  );
+  transform: translateX(-60%);
+  animation: wizard-shimmer 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes wizard-shimmer {
+  0%,
+  70% {
+    transform: translateX(-60%);
+  }
+  100% {
+    transform: translateX(60%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparks {
+    display: none;
+  }
+  .trick-card.trick-wizard .card,
+  .card-wizard::before {
+    animation: none;
+  }
+  .card-wizard::before {
+    display: none;
+  }
+}

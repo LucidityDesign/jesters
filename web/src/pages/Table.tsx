@@ -10,6 +10,7 @@ import { api } from "../api";
 import { CardBack, CardView, cardName, SUIT_SYMBOL, suitName } from "../components/CardView";
 import { ErrorText, Page } from "../components/Layout";
 import { ReactionBubble, ReactionPicker } from "../components/Reactions";
+import { Sparks } from "../components/Sparks";
 import { duration, t } from "../i18n";
 import {
   type AutoPlay,
@@ -542,6 +543,7 @@ function Players({
               // Keyed by the trick, so it pops again when the same player takes the next one.
               <span key={plusOne.key} className="trick-taken" aria-hidden="true">
                 +1
+                <Sparks tone="gold" count={14} reach={48} />
               </span>
             )}
             {reaction && <ReactionBubble key={reaction.key} reaction={reaction} />}
@@ -756,10 +758,13 @@ function Trick({ game, mySeat, layout }: { game: GameDoc; mySeat: number; layout
         return (
           <figure
             key={card}
-            className={`trick-card${current ? (index === leading ? " trick-leading" : "") : winner ? " trick-winner" : " faded"}`}
+            className={`trick-card${current ? (index === leading ? " trick-leading" : "") : winner ? " trick-winner" : " faded"}${cardKind(card).type === "wizard" ? " trick-wizard" : ""}`}
             style={style}
           >
             <CardView card={card} />
+            {/* A Wizard arrives with a burst of magic; the card that took the trick with gold. */}
+            {cardKind(card).type === "wizard" && current && <Sparks />}
+            {winner && <Sparks tone="gold" key="won" />}
             <figcaption className="visually-hidden">
               {index === leading
                 ? t("{name}, highest card so far", { name: nameAt(game, seat) })
