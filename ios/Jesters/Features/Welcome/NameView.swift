@@ -36,7 +36,19 @@ struct NameView: View {
                     .disabled(!isValid)
             }
 
-            if !isFirstLaunch {
+            if isFirstLaunch {
+                Section {
+                    NavigationLink("I already play on another device") {
+                        MoveHereView()
+                    }
+                }
+            } else {
+                TransferCodeSection()
+                Section {
+                    NavigationLink("Move a guest from another device here") {
+                        MoveHereView()
+                    }
+                }
                 privacySection
             }
         }

@@ -37,6 +37,19 @@ final class Session {
         await saveProfile()
     }
 
+    /// Moves the guest from another device here with the transfer code shown there. This device's
+    /// own guest and its games stay behind.
+    func moveHere(code: String) async throws {
+        let name = try await API.moveHere(code: code)
+        uid = API.currentUid
+        if let uid { PushService.shared.setUser(uid) }
+        if let name, !name.isEmpty {
+            await setDisplayName(name)
+        } else {
+            await saveProfile()
+        }
+    }
+
     /// Deletes everything stored about this guest, then starts over as a new guest.
     func deleteMyData() async throws {
         try await API.deleteMyData()

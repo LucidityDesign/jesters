@@ -81,19 +81,23 @@ struct LobbyView: View {
                 }
             }
 
-            Section {
-                if isHost {
-                    Toggle("No even bids", isOn: Binding(
-                        get: { game.settings.noEvenBids },
-                        set: { enabled in Task { await model.setNoEvenBids(enabled) } }
-                    ))
-                    .disabled(model.isSending)
-                } else {
-                    LabeledContent("No even bids", value: game.settings.noEvenBids ? String(localized: "On") : String(localized: "Off"))
-                }
-            } footer: {
-                Text("With this rule, the dealer may not bid so that the total of all bids equals the number of cards.")
-            }
+            settingSection(
+                "No even bids",
+                isOn: game.settings.noEvenBids,
+                footer: "With this rule, the dealer may not bid so that the total of all bids equals the number of cards."
+            ) { enabled in await model.setNoEvenBids(enabled) }
+
+            settingSection(
+                "−\(GameDoc.stallPenaltyPoints) points for stalling",
+                isOn: game.settings.stallPenalty == true,
+                footer: "When someone keeps everyone waiting for 30 minutes and the others let a bot move for them, they lose \(GameDoc.stallPenaltyPoints) points."
+            ) { enabled in await model.setStallPenalty(enabled) }
+
+            settingSection(
+                "Blind first round",
+                isOn: game.settings.blindFirstRound == true,
+                footer: "In the first round, everyone sees the others' cards but not their own."
+            ) { enabled in await model.setBlindFirstRound(enabled) }
 
             if isHost {
                 Section {
@@ -111,6 +115,30 @@ struct LobbyView: View {
             }
         }
         .navigationTitle("Lobby")
-        .leaveGameMenu(model: model, isRunning: false)
+        .leaveGameMenu(model: model, game: game)
+    }
+
+    /// A rule the host can turn on or off; the others see whether it is on.
+    private func settingSection(
+        _ title: LocalizedStringKey,
+        isOn: Bool,
+        footer: LocalizedStringKey,
+        set: @escaping (Bool) async -> Void
+    ) -> some View {
+        Section {
+            if isHost {
+                Toggle(title, isOn: Binding(
+                    get: { isOn },
+                    set: { enabled in Task { await set(enabled) } }
+                ))
+                .disabled(model.isSending)
+            } else {
+                LabeledContent(title) {
+                    Text(isOn ? "On" : "Off")
+                }
+            }
+        } footer: {
+            Text(footer)
+        }
     }
 }

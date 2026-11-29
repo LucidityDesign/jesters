@@ -15,9 +15,22 @@ struct GameView: View {
                 case .lobby:
                     LobbyView(model: model, game: game)
                 case .choosingTrump, .bidding, .playing:
-                    TableView(model: model, game: game)
+                    if game.hasLeft(model.uid) {
+                        ContentUnavailableView(
+                            "You left this game",
+                            systemImage: "figure.walk.departure",
+                            description: Text("A bot plays your seat until the end.")
+                        )
+                    } else {
+                        TableView(model: model, game: game)
+                    }
                 case .finished, .abandoned:
-                    GameOverView(game: game, uid: model.uid)
+                    // The last trick stays on the table a moment before the results.
+                    if model.isHoldingFinalTrick && !game.hasLeft(model.uid) {
+                        TableView(model: model, game: game)
+                    } else {
+                        GameOverView(model: model, game: game)
+                    }
                 }
             } else if model.isGone {
                 ContentUnavailableView(
@@ -98,7 +111,23 @@ struct RoundToast: View {
 /// Toolbar menu with "Leave game" and a confirmation, shared by the lobby and the table.
 struct LeaveGameMenu: ViewModifier {
     let model: GameModel
-    let isRunning: Bool
+    let game: GameDoc
+
+    private var isRunning: Bool {
+        game.status != .lobby
+    }
+
+    /// In a running game, a bot plays on for the leaver while other people are still playing.
+    private var othersPlay: Bool {
+        game.players.contains { !$0.isBot && $0.left != true && $0.uid != model.uid }
+    }
+
+    private var question: LocalizedStringKey {
+        if !isRunning { return "Leave this game?" }
+        return othersPlay
+            ? "Leave the game? A bot will play your seat until the end."
+            : "Leave and end the game for everyone?"
+    }
 
     @Environment(\.dismiss) private var dismiss
     @State private var isConfirming = false
@@ -117,9 +146,7 @@ struct LeaveGameMenu: ViewModifier {
                 }
             }
             .confirmationDialog(
-                isRunning
-                    ? LocalizedStringKey("Leave and end the game for everyone?")
-                    : LocalizedStringKey("Leave this game?"),
+                question,
                 isPresented: $isConfirming,
                 titleVisibility: .visible
             ) {
@@ -133,7 +160,7 @@ struct LeaveGameMenu: ViewModifier {
 }
 
 extension View {
-    func leaveGameMenu(model: GameModel, isRunning: Bool) -> some View {
-        modifier(LeaveGameMenu(model: model, isRunning: isRunning))
+    func leaveGameMenu(model: GameModel, game: GameDoc) -> some View {
+        modifier(LeaveGameMenu(model: model, game: game))
     }
 }

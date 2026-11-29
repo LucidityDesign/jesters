@@ -1,6 +1,26 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ hasn't moved for %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hat seit %@ nicht gespielt."
+          }
+        }
+      }
+    },
+    "%@ is played when it's your turn, if it's allowed then. Tap it again to clear it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wird gespielt, sobald du dran bist, wenn sie dann erlaubt ist. Tippe sie erneut an, um sie zu löschen."
+          }
+        }
+      }
+    },
     "%@ left, so the game ended early.": {
       "localizations": {
         "de": {
@@ -31,6 +51,16 @@
         }
       }
     },
+    "%@ wants to play again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ möchte noch einmal spielen."
+          }
+        }
+      }
+    },
     "%@ won the last trick": {
       "localizations": {
         "de": {
@@ -41,12 +71,72 @@
         }
       }
     },
+    "%@ · %lld of %lld rounds": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %lld von %lld Runden"
+          }
+        }
+      }
+    },
+    "%lld games": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Spiele"
+          }
+        }
+      }
+    },
+    "%lld min left": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "noch %lld Min."
+          }
+        }
+      }
+    },
+    "%lld minutes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Minuten"
+          }
+        }
+      }
+    },
     "A Wizard was turned up. Choose trump.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Ein Zauberer wurde aufgedeckt. Wähle Trumpf."
+          }
+        }
+      }
+    },
+    "A bot move costs them %lld points.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Bot-Zug kostet %lld Punkte."
+          }
+        }
+      }
+    },
+    "A bot plays your seat until the end.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Bot spielt deinen Platz bis zum Ende."
           }
         }
       }
@@ -67,6 +157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bot hinzufügen"
+          }
+        }
+      }
+    },
+    "Any other emoji": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein anderes Emoji"
           }
         }
       }
@@ -101,6 +201,46 @@
         }
       }
     },
+    "Average place": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platz im Schnitt"
+          }
+        }
+      }
+    },
+    "Average points": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punkte im Schnitt"
+          }
+        }
+      }
+    },
+    "Best game": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestes Spiel"
+          }
+        }
+      }
+    },
+    "Bid": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ansage"
+          }
+        }
+      }
+    },
     "Bid %lld, won %lld": {
       "localizations": {
         "de": {
@@ -111,12 +251,32 @@
         }
       }
     },
+    "Bids made": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ansagen erfüllt"
+          }
+        }
+      }
+    },
     "Bids: %lld of %lld": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Ansagen: %lld von %lld"
+          }
+        }
+      }
+    },
+    "Blind first round": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blinde erste Runde"
           }
         }
       }
@@ -167,6 +327,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abbrechen"
+          }
+        }
+      }
+    },
+    "Choose your bid now: it is placed when it's your turn.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle deine Ansage schon jetzt: Sie wird abgegeben, sobald du dran bist."
           }
         }
       }
@@ -301,6 +471,16 @@
         }
       }
     },
+    "Double-tap to play it when it's your turn": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doppeltippen, um sie zu spielen, sobald du dran bist"
+          }
+        }
+      }
+    },
     "Easy": {
       "localizations": {
         "de": {
@@ -331,6 +511,26 @@
         }
       }
     },
+    "Everyone you have played with, from your games together, ranked by wins.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle, mit denen du gespielt hast, aus euren gemeinsamen Spielen, nach Siegen sortiert."
+          }
+        }
+      }
+    },
+    "Finish a game to see your statistics here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beende ein Spiel, um hier deine Statistik zu sehen."
+          }
+        }
+      }
+    },
     "Finished": {
       "localizations": {
         "de": {
@@ -347,6 +547,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Beendet · Gewonnen: %@"
+          }
+        }
+      }
+    },
+    "For some minutes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für einige Minuten"
+          }
+        }
+      }
+    },
+    "For some rounds": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für einige Runden"
           }
         }
       }
@@ -391,6 +611,36 @@
         }
       }
     },
+    "Games": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiele"
+          }
+        }
+      }
+    },
+    "Give them a little more time.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib noch etwas Zeit."
+          }
+        }
+      }
+    },
+    "Go to the new game": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum neuen Spiel"
+          }
+        }
+      }
+    },
     "Hard": {
       "localizations": {
         "de": {
@@ -427,6 +677,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wie viele Stiche machst du?"
+          }
+        }
+      }
+    },
+    "I already play on another device": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich spiele schon auf einem anderen Gerät"
+          }
+        }
+      }
+    },
+    "In the first round, everyone sees the others' cards but not their own.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der ersten Runde sieht jeder die Karten der anderen, aber nicht die eigene."
           }
         }
       }
@@ -514,6 +784,16 @@
         }
       }
     },
+    "Join the new game": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim neuen Spiel mitmachen"
+          }
+        }
+      }
+    },
     "Join with key": {
       "localizations": {
         "de": {
@@ -530,6 +810,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "König"
+          }
+        }
+      }
+    },
+    "Last round": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte Runde"
+          }
+        }
+      }
+    },
+    "Last trick": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzter Stich"
+          }
+        }
+      }
+    },
+    "Last trick and round": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzter Stich und letzte Runde"
+          }
+        }
+      }
+    },
+    "Leaderboard": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestenliste"
           }
         }
       }
@@ -554,12 +874,52 @@
         }
       }
     },
+    "Leave the game? A bot will play your seat until the end.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiel verlassen? Ein Bot spielt deinen Platz bis zum Ende."
+          }
+        }
+      }
+    },
     "Leave this game?": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Dieses Spiel verlassen?"
+          }
+        }
+      }
+    },
+    "Left · a bot plays": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlassen · ein Bot spielt"
+          }
+        }
+      }
+    },
+    "Let a bot move": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bot ziehen lassen"
+          }
+        }
+      }
+    },
+    "Let a bot play for you": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass einen Bot für dich spielen"
           }
         }
       }
@@ -600,6 +960,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mehr"
+          }
+        }
+      }
+    },
+    "Move a guest from another device here": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gast von einem anderen Gerät hierher holen"
+          }
+        }
+      }
+    },
+    "Move here": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hierher umziehen"
+          }
+        }
+      }
+    },
+    "Move here?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hierher umziehen?"
+          }
+        }
+      }
+    },
+    "Move to another device": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf ein anderes Gerät umziehen"
+          }
+        }
+      }
+    },
+    "Move to this device": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf dieses Gerät umziehen"
           }
         }
       }
@@ -664,12 +1074,32 @@
         }
       }
     },
+    "No round finished yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Runde beendet"
+          }
+        }
+      }
+    },
     "No scores yet": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Noch keine Punkte"
+          }
+        }
+      }
+    },
+    "No trick played yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch kein Stich gespielt"
           }
         }
       }
@@ -710,6 +1140,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "An"
+          }
+        }
+      }
+    },
+    "On the device you play on now, open your profile, choose “Show transfer code” and enter the code here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne auf dem Gerät, auf dem du jetzt spielst, dein Profil, wähle „Umzugscode anzeigen“ und gib den Code hier ein."
           }
         }
       }
@@ -989,6 +1429,56 @@
         }
       }
     },
+    "Play again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch einmal spielen"
+          }
+        }
+      }
+    },
+    "Play again with the same players?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch eine Runde mit denselben Leuten?"
+          }
+        }
+      }
+    },
+    "Play on another phone or browser as the same guest, with your name and games. On the other device, choose “I already play on another device” and enter this code. Both devices stay signed in.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiele auf einem anderen Handy oder Browser als derselbe Gast weiter, mit deinem Namen und deinen Spielen. Wähle auf dem anderen Gerät „Ich spiele schon auf einem anderen Gerät“ und gib diesen Code ein. Beide Geräte bleiben angemeldet."
+          }
+        }
+      }
+    },
+    "Played by auto-play": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vom Autopilot gespielt"
+          }
+        }
+      }
+    },
+    "Player": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spieler"
+          }
+        }
+      }
+    },
     "Players (%lld of 6)": {
       "localizations": {
         "de": {
@@ -1005,6 +1495,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bitte überprüfe deine Eingabe."
+          }
+        }
+      }
+    },
+    "Points": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punkte"
           }
         }
       }
@@ -1049,6 +1549,16 @@
         }
       }
     },
+    "Reaction: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reaktion: %@"
+          }
+        }
+      }
+    },
     "Remove": {
       "localizations": {
         "de": {
@@ -1079,6 +1589,16 @@
         }
       }
     },
+    "Round %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runde %lld"
+          }
+        }
+      }
+    },
     "Round %lld of %lld": {
       "localizations": {
         "de": {
@@ -1095,6 +1615,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Runde %1$lld · %2$lld angesagt, %3$lld gemacht"
+          }
+        }
+      }
+    },
+    "Round 1 is played blind: you see everyone's card but your own.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runde 1 wird blind gespielt: Du siehst die Karten aller anderen, aber nicht deine eigene."
+          }
+        }
+      }
+    },
+    "Rounds a bot played for you don't count for your bids.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runden, die ein Bot für dich gespielt hat, zählen nicht für deine Ansagen."
+          }
+        }
+      }
+    },
+    "Rounds: %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runden: %lld"
           }
         }
       }
@@ -1149,6 +1699,36 @@
         }
       }
     },
+    "Send": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senden"
+          }
+        }
+      }
+    },
+    "Send a reaction": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reaktion senden"
+          }
+        }
+      }
+    },
+    "Show transfer code": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umzugscode anzeigen"
+          }
+        }
+      }
+    },
     "Small numbers: bid / tricks won": {
       "localizations": {
         "de": {
@@ -1199,12 +1779,62 @@
         }
       }
     },
+    "Switch to the emoji keyboard to choose any emoji.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wechsle zur Emoji-Tastatur, um ein beliebiges Emoji zu wählen."
+          }
+        }
+      }
+    },
+    "Take over": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übernehmen"
+          }
+        }
+      }
+    },
+    "Tap a card to play it when it's your turn.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe eine Karte an, um sie zu spielen, sobald du dran bist."
+          }
+        }
+      }
+    },
+    "The code has expired.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Code ist abgelaufen."
+          }
+        }
+      }
+    },
     "The game changed in the meantime. Please try again.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Das Spiel hat sich inzwischen geändert. Bitte versuche es erneut."
+          }
+        }
+      }
+    },
+    "The games you play on this device stay with the guest you are here now, and you can't get back to them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Spiele, die du auf diesem Gerät spielst, bleiben beim bisherigen Gast hier, und du kommst nicht mehr an sie heran."
           }
         }
       }
@@ -1225,6 +1855,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Es gibt kein Spiel mit diesem Raumcode."
+          }
+        }
+      }
+    },
+    "This code is wrong or has expired.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Code ist falsch oder abgelaufen."
           }
         }
       }
@@ -1289,6 +1929,46 @@
         }
       }
     },
+    "Too few tricks": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu wenige Stiche"
+          }
+        }
+      }
+    },
+    "Too many tricks": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu viele Stiche"
+          }
+        }
+      }
+    },
+    "Transfer code": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umzugscode"
+          }
+        }
+      }
+    },
+    "Transfer code %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umzugscode %@"
+          }
+        }
+      }
+    },
     "Trump: %@ %@": {
       "localizations": {
         "de": {
@@ -1325,6 +2005,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Erneut versuchen"
+          }
+        }
+      }
+    },
+    "Until the end of round %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis zum Ende von Runde %lld"
+          }
+        }
+      }
+    },
+    "Until you take over": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis du übernimmst"
+          }
+        }
+      }
+    },
+    "Valid for 10 minutes, once.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 Minuten lang einmal gültig."
           }
         }
       }
@@ -1389,12 +2099,32 @@
         }
       }
     },
+    "When someone keeps everyone waiting for 30 minutes and the others let a bot move for them, they lose %lld points.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wer alle 30 Minuten warten lässt und für wen die anderen dann einen Bot ziehen lassen, verliert %lld Punkte."
+          }
+        }
+      }
+    },
     "Winner: %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Gewonnen: %@"
+          }
+        }
+      }
+    },
+    "Wins": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siege"
           }
         }
       }
@@ -1419,12 +2149,32 @@
         }
       }
     },
+    "Won": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stiche"
+          }
+        }
+      }
+    },
     "You": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Du"
+          }
+        }
+      }
+    },
+    "You are in the new game.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du bist im neuen Spiel."
           }
         }
       }
@@ -1455,6 +2205,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Du kannst nicht %lld ansagen: Die Summe aller Ansagen darf nicht der Kartenzahl entsprechen."
+          }
+        }
+      }
+    },
+    "You left this game": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast dieses Spiel verlassen"
+          }
+        }
+      }
+    },
+    "You left this game. A bot plays for you.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast dieses Spiel verlassen. Ein Bot spielt für dich."
+          }
+        }
+      }
+    },
+    "You left · a bot plays for you": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlassen · ein Bot spielt für dich"
           }
         }
       }
@@ -1499,6 +2279,46 @@
         }
       }
     },
+    "Your bid %lld is placed when it's your turn. Tap it again to clear it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Ansage %lld wird abgegeben, sobald du dran bist. Tippe sie erneut an, um sie zu löschen."
+          }
+        }
+      }
+    },
+    "Your card": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Karte"
+          }
+        }
+      }
+    },
+    "Your card, face down": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Karte, verdeckt"
+          }
+        }
+      }
+    },
+    "Your chosen card %@ can't be played on this trick. Choose another.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine vorgemerkte Karte %@ kann in diesem Stich nicht gespielt werden. Wähle eine andere."
+          }
+        }
+      }
+    },
     "Your name": {
       "localizations": {
         "de": {
@@ -1509,12 +2329,42 @@
         }
       }
     },
+    "Your only playable card is played in a moment.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine einzige spielbare Karte wird gleich gespielt."
+          }
+        }
+      }
+    },
+    "Your queued bid of %lld isn't possible. Choose again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine vorgemerkte Ansage %lld ist nicht möglich. Wähle neu."
+          }
+        }
+      }
+    },
     "Your running games end for everyone. This can't be undone.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Deine laufenden Spiele enden für alle. Das kann nicht rückgängig gemacht werden."
+          }
+        }
+      }
+    },
+    "Your statistics": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Statistik"
           }
         }
       }
@@ -1545,6 +2395,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Du bist dran: Tippe eine Karte an und tippe erneut, um sie zu spielen"
+          }
+        }
+      }
+    },
+    "bids %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ansagen %@"
           }
         }
       }
@@ -1667,6 +2527,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld von %lld gemacht"
+          }
+        }
+      }
+    },
+    "you %lld–%lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "du %lld–%lld"
+          }
+        }
+      }
+    },
+    "Ø %@ points": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ø %@ Punkte"
+          }
+        }
+      }
+    },
+    "−%lld for stalling": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "−%lld fürs Warten-Lassen"
+          }
+        }
+      }
+    },
+    "−%lld points for each move a bot made after stalling": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "−%lld Punkte für jeden Bot-Zug nach Warten-Lassen"
+          }
+        }
+      }
+    },
+    "−%lld points for stalling": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "−%lld Punkte fürs Warten-Lassen"
+          }
+        }
+      }
+    },
+    "🤖 Auto-play is on": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🤖 Autopilot ist an"
           }
         }
       }

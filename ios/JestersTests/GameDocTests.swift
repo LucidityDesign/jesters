@@ -95,4 +95,46 @@ struct GameDocTests {
         #expect(object["version"] == nil)
         #expect(object["bid"] as? Int == 2)
     }
+
+    @Test func sendsNullToClearAQueuedChoice() throws {
+        let data = try JSONEncoder().encode(QueueBidRequest(gameId: "g", bid: nil))
+        let object = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(object["action"] as? String == "queueBid")
+        #expect(object["bid"] is NSNull)
+        let card = try JSONEncoder().encode(QueueCardRequest(gameId: "g", card: .hidden))
+        let cardObject = try #require(try JSONSerialization.jsonObject(with: card) as? [String: Any])
+        #expect(cardObject["card"] as? String == "hidden")
+    }
+
+    @Test func sendsMovesThroughGameAction() throws {
+        let data = try JSONEncoder().encode(PlayCardRequest(gameId: "g", version: 3, card: .card(Card(code: "H14")!)))
+        let object = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(object["action"] as? String == "playCard")
+        #expect(object["card"] as? String == "H14")
+    }
+
+    @Test func readsTheBlindRoundAndQueuedChoices() throws {
+        let json = #"""
+        {"cards":[],"legalCards":[],"forbiddenBid":null,"hiddenCards":1,"othersCards":[null,"S4","W2"],
+         "queuedBid":{"round":1,"bid":0,"rejected":true},"queuedCard":{"round":1,"card":"hidden"}}
+        """#
+        let hand = try JSONDecoder().decode(HandDoc.self, from: Data(json.utf8))
+        #expect(hand.isBlind)
+        #expect(hand.othersCards?.map { $0?.code } == [nil, "S4", "W2"])
+        #expect(hand.queuedBid?.rejected == true)
+        #expect(hand.queuedCard?.card == .hidden)
+    }
+
+    @Test func subtractsStallPenaltiesAndKnowsWhoLeft() throws {
+        let changed = Self.json
+            .replacingOccurrences(of: #""turnUid": "c","#, with: #""turnUid": "c", "stallPenalties": {"b": {"1": 5}}, "autoPlayedRounds": {"c": [1]},"#)
+            .replacingOccurrences(of: #"{ "uid": "c", "name": "Cleo" }"#, with: #"{ "uid": "c", "name": "Cleo", "left": true }"#)
+        let game = try JSONDecoder().decode(GameDoc.self, from: Data(changed.utf8))
+        #expect(game.totals == [20, 25, 20])
+        #expect(game.penalty(of: "b", round: 1) == 5)
+        #expect(game.wasAutoPlayed("c", round: 1))
+        #expect(game.hasLeft("c"))
+        #expect(!game.isMyTurn("c"))
+        #expect(game.places == [2, 1, 2])
+    }
 }

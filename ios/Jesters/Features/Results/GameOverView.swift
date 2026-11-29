@@ -1,8 +1,14 @@
 import SwiftUI
 
 struct GameOverView: View {
+    let model: GameModel
     let game: GameDoc
-    let uid: String
+
+    @State private var isShowingLookBack = false
+
+    private var uid: String {
+        model.uid
+    }
 
     private var standings: [(seat: Int, total: Int)] {
         game.totals.enumerated()
@@ -11,6 +17,7 @@ struct GameOverView: View {
     }
 
     var body: some View {
+        let places = game.places
         List {
             Section {
                 if game.expired == true {
@@ -25,9 +32,15 @@ struct GameOverView: View {
                 }
             }
 
+            if game.expired != true {
+                playAgainSection
+            }
+
             Section("Standings") {
                 ForEach(standings, id: \.seat) { entry in
                     HStack {
+                        Text(verbatim: Medal.emoji(for: places[safe: entry.seat] ?? nil))
+                            .accessibilityHidden(true)
                         Text(game.name(atSeat: entry.seat))
                             .fontWeight(game.players[safe: entry.seat]?.uid == uid ? .bold : .regular)
                         Spacer()
@@ -37,12 +50,72 @@ struct GameOverView: View {
             }
 
             Section {
+                Button {
+                    isShowingLookBack = true
+                } label: {
+                    Label("Last trick and round", systemImage: "clock.arrow.circlepath")
+                }
                 NavigationLink("Score sheet") {
                     ScoreSheetView(game: game)
                         .navigationTitle("Scores")
                 }
             }
+
+            if let errorMessage = model.errorMessage {
+                Section {
+                    Text(errorMessage).foregroundStyle(.red)
+                }
+            }
         }
         .navigationTitle(game.status == .abandoned ? LocalizedStringKey("Game ended") : LocalizedStringKey("Game over"))
+        .sheet(isPresented: $isShowingLookBack) {
+            LookBackSheet(game: game)
+        }
+    }
+
+    /// The first to accept opens a new lobby with the same rules and bots; the others are asked to
+    /// join it.
+    private var playAgainSection: some View {
+        let rematch = game.rematch
+        let joined = rematch?.uids.contains(uid) ?? false
+        let host = rematch.flatMap { game.name(of: $0.hostUid) } ?? "?"
+        return Section {
+            if rematch == nil {
+                Text("Play again with the same players?")
+            } else if joined {
+                Text("You are in the new game.")
+            } else {
+                Text("\(host) wants to play again.")
+            }
+            Button {
+                Task {
+                    if let next = await model.playAgain() {
+                        Router.shared.openGameId = next
+                    }
+                }
+            } label: {
+                if rematch == nil {
+                    Text("Play again")
+                } else if joined {
+                    Text("Go to the new game")
+                } else {
+                    Text("Join the new game")
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(model.isSending)
+        }
+    }
+}
+
+/// 🥇🥈🥉 for the first three places, nothing while everyone is level.
+enum Medal {
+    static func emoji(for place: Int?) -> String {
+        switch place {
+        case 1: "🥇"
+        case 2: "🥈"
+        case 3: "🥉"
+        default: ""
+        }
     }
 }

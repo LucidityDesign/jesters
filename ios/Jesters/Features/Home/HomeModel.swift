@@ -34,11 +34,16 @@ final class HomeModel {
         games.filter { $0.value.isMyTurn(uid) }
     }
 
+    /// A running game the player left is over for them: a bot plays their seat.
+    private func isDone(_ game: GameDoc) -> Bool {
+        !game.active || game.hasLeft(uid)
+    }
+
     var otherActiveGames: [Identified<GameDoc>] {
-        games.filter { $0.value.active && !$0.value.isMyTurn(uid) }
+        games.filter { !isDone($0.value) && !$0.value.isMyTurn(uid) }
     }
 
     var finishedGames: [Identified<GameDoc>] {
-        games.filter { !$0.value.active }
+        games.filter { isDone($0.value) }
     }
 }

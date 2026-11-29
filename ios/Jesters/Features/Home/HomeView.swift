@@ -37,6 +37,12 @@ struct HomeView: View {
                         Label("Join with key", systemImage: "key")
                     }
 
+                    NavigationLink {
+                        StatsView(uid: model.uid)
+                    } label: {
+                        Label("Leaderboard", systemImage: "trophy")
+                    }
+
                     if let errorMessage {
                         Text(errorMessage)
                             .font(.footnote)
@@ -143,6 +149,9 @@ struct GameRow: View {
             return String(localized: "In the lobby · key \(game.roomKey)")
         case .choosingTrump, .bidding, .playing:
             let round = game.round?.number ?? 0
+            if game.hasLeft(uid) {
+                return String(localized: "You left · a bot plays for you")
+            }
             if game.isMyTurn(uid) {
                 return String(localized: "Your turn · round \(round)")
             }

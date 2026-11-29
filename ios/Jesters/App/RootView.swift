@@ -10,7 +10,9 @@ struct RootView: View {
                     NameView(isFirstLaunch: true)
                 }
             } else if let uid = session.uid {
+                // A guest moved here from another device gets a fresh home screen.
                 HomeView(uid: uid)
+                    .id(uid)
             } else if session.signInFailed {
                 ContentUnavailableView {
                     Label("No connection", systemImage: "wifi.slash")
