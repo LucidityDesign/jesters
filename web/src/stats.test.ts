@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { GameDoc, Player, RoundResult } from "./model";
-import { averagePlace, averagePoints, computeStats, hitRate, winRate } from "./stats";
+import {
+  averagePlace,
+  averagePoints,
+  averageWait,
+  computeStats,
+  hitRate,
+  type Opponent,
+  winRate,
+} from "./stats";
 
 function game(
   players: Player[],
@@ -33,7 +41,10 @@ describe("computeStats", () => {
     game(
       [{ ...anna, name: "Annie" }, ben, cleo],
       [{ round: 1, bids: [0, 1, 0], won: [0, 1, 0], totals: [20, 30, 20] }],
-      { autoPlayedRounds: { a: [1] } },
+      {
+        autoPlayedRounds: { a: [1] },
+        waits: { a: { ms: 60_000, moves: 2 }, b: { ms: 0, moves: 1 } },
+      },
     ),
     game(
       [anna, { uid: "bot-2", name: "Bot", bot: "hard" }],
@@ -54,6 +65,12 @@ describe("computeStats", () => {
     expect(averagePoints(me)).toBeCloseTo(10);
     expect(me.best).toBe(20);
     expect(averagePlace(me)).toBeCloseTo((2 + 2 + 1) / 3);
+  });
+
+  it("averages the waiting time over the games that recorded it", () => {
+    expect(averageWait(me)).toBe(30_000);
+    expect(averageWait(opponents.find((o) => o.key === "b") as Opponent)).toBe(0);
+    expect(averageWait(opponents.find((o) => o.key === "c") as Opponent)).toBeNull();
   });
 
   it("counts the bids the player made themselves, not those a bot made for them", () => {

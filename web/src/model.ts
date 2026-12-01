@@ -104,6 +104,11 @@ export interface GameDoc {
   stallPenalties?: Record<string, Record<string, number>>;
   /** The version whose waiting move another player handed to a bot. */
   botMoveVersion?: number;
+  /**
+   * How long the others waited for each person's moves, by uid: the sum (ms) and the number of
+   * moves. Kept since December 2026; older games have none.
+   */
+  waits?: Record<string, { ms: number; moves: number }>;
   /** When the game last changed, i.e. since when the current turn has been waiting. */
   updatedAt?: Timestamp | null;
 }
@@ -302,4 +307,10 @@ export function activeAutoPlay(game: GameDoc, uid: string, now: number): AutoPla
   if (auto.until && now >= auto.until.toMillis()) return null;
   if (auto.untilRound !== undefined && (game.round?.number ?? 1) > auto.untilRound) return null;
   return auto;
+}
+
+/** The average time the others waited for `uid`'s moves in this game (ms), or null if unknown. */
+export function averageWait(game: GameDoc, uid: string): number | null {
+  const wait = game.waits?.[uid];
+  return wait && wait.moves > 0 ? wait.ms / wait.moves : null;
 }

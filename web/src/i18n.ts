@@ -86,6 +86,12 @@ export const DE: Record<string, string> = {
   "Best game": "Bestes Spiel",
   "Average place": "Platz im Schnitt",
   "Bids made": "Ansagen erfüllt",
+  "Average waiting time": "Wartezeit im Schnitt",
+  "Ø wait": "Ø Wartezeit",
+  "How long the others waited for each move, on average.":
+    "Wie lange die anderen im Schnitt auf jeden Zug gewartet haben.",
+  "⏱: how long the others waited for each move, on average.":
+    "⏱: wie lange die anderen im Schnitt auf jeden Zug gewartet haben.",
   "{hits} of {rounds} rounds": "{hits} von {rounds} Runden",
   "Too many tricks": "Zu viele Stiche",
   "Too few tricks": "Zu wenige Stiche",
@@ -330,6 +336,31 @@ export function t(text: string, values?: Record<string, string | number>): strin
 /** "Anna, Ben and Cleo" / "Anna, Ben und Cleo". */
 export function formatList(items: string[]): string {
   return new Intl.ListFormat(lang, { type: "conjunction" }).format(items);
+}
+
+/**
+ * A short time span with at most two units ("45 sec", "3 min", "2 hr 5 min", "1 day 4 hr"), or
+ * only the largest one with `oneUnit`.
+ */
+export function shortDuration(ms: number, language: Lang = lang, oneUnit = false): string {
+  const seconds = Math.max(0, Math.round(ms / 1000));
+  const unit = (value: number, name: "second" | "minute" | "hour" | "day") =>
+    new Intl.NumberFormat(language, { style: "unit", unit: name, unitDisplay: "short" }).format(
+      value,
+    );
+  if (seconds < 60) return unit(seconds, "second");
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return unit(minutes, "minute");
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) {
+    return minutes % 60 > 0 && !oneUnit
+      ? `${unit(hours, "hour")} ${unit(minutes % 60, "minute")}`
+      : unit(hours, "hour");
+  }
+  const days = Math.floor(hours / 24);
+  return hours % 24 > 0 && !oneUnit
+    ? `${unit(days, "day")} ${unit(hours % 24, "hour")}`
+    : unit(days, "day");
 }
 
 const UNITS = [

@@ -203,6 +203,8 @@ games/{gameId}                          // readable by the game's players
   trick: { leaderSeat, cards: [card] } | null       // in play order from the leader
   lastTrick: { leaderSeat, cards, winnerSeat } | null // so a returning player sees what happened
   turnSeat, turnUid, turnSince
+  movedAt                               // when the last move was made
+  waits: { [uid]: { ms, moves } }       // how long the others waited for each person's moves
   results: [{ round, bids: [int], won: [int], deltas: [int], totals: [int] }]
   version: int                          // incremented on every change
   abandonedBy?, createdAt, updatedAt

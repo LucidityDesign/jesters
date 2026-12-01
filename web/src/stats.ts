@@ -20,6 +20,9 @@ export interface Tally {
   places: number;
   /** Rounds bid by the person themselves (not by a bot for them). */
   rounds: number;
+  /** How long the others waited for this person's moves (ms), and how many moves that was. */
+  waitMs: number;
+  waitMoves: number;
   /** Of those, rounds that won exactly the bid, more tricks than bid, and fewer. */
   hits: number;
   over: number;
@@ -50,6 +53,8 @@ function emptyRecord(key: string, name: string, bot: BotLevel | null): Tally {
     best: Number.NEGATIVE_INFINITY,
     places: 0,
     rounds: 0,
+    waitMs: 0,
+    waitMoves: 0,
     hits: 0,
     over: 0,
     under: 0,
@@ -83,6 +88,11 @@ export function computeStats(games: readonly GameDoc[], uid: string): Stats {
       record.best = Math.max(record.best, score);
       record.places += 1 + scores.filter((other) => other > score).length;
       if (!bot && !player.left) countBids(record, game, seat);
+      const wait = game.waits?.[player.uid];
+      if (!bot && wait) {
+        record.waitMs += wait.ms;
+        record.waitMoves += wait.moves;
+      }
       if (seat !== mySeat) {
         const opponent = record as Opponent;
         if (myScore > score) opponent.ahead += 1;
@@ -144,4 +154,9 @@ export function averagePlace(record: Tally): number {
 /** Share of rounds that won exactly the bid; null without rounds. */
 export function hitRate(record: Tally): number | null {
   return record.rounds === 0 ? null : record.hits / record.rounds;
+}
+
+/** The average time the others waited for a move (ms); null without recorded moves. */
+export function averageWait(record: Tally): number | null {
+  return record.waitMoves === 0 ? null : record.waitMs / record.waitMoves;
 }

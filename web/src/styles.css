@@ -2077,7 +2077,7 @@ ol.list {
   font-weight: 500;
 }
 
-.leaderboard thead th:nth-child(2) {
+.leaderboard thead th:nth-child(1) {
   text-align: left;
 }
 

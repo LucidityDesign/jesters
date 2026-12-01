@@ -18,6 +18,7 @@ import {
   type Queued,
   type SecretDoc,
   secretDoc,
+  waitsOfMove,
 } from "./model.js";
 
 export interface RoomKeyDoc {
@@ -73,6 +74,10 @@ export function writeState(
   const next = applied.state;
   const play = publicPlay(next, game.playerUids);
   const finished = next.phase === "finished";
+  const waits =
+    previous === null
+      ? {}
+      : waitsOfMove(game, { byBot, forced, queuedSeats: applied.moved, now: Date.now() });
   // Whoever had the turn made this move (unless the game just started), or a bot for them.
   const mover = previous === null ? undefined : game.players.find((p) => p.uid === game.turnUid);
   const person = mover && !mover.bot ? mover : undefined;
@@ -81,6 +86,13 @@ export function writeState(
     active: !finished,
     version: game.version + 1,
     updatedAt: FieldValue.serverTimestamp(),
+    movedAt: FieldValue.serverTimestamp(),
+    ...Object.fromEntries(
+      Object.entries(waits).flatMap(([uid, wait]) => [
+        [`waits.${uid}.ms`, FieldValue.increment(wait.ms)],
+        [`waits.${uid}.moves`, FieldValue.increment(wait.moves)],
+      ]),
+    ),
     ...(play.turnUid !== game.turnUid ? { turnSince: FieldValue.serverTimestamp() } : {}),
     ...(person && !byBot && !forced
       ? { [`lastMoveAt.${person.uid}`]: FieldValue.serverTimestamp() }

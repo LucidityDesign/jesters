@@ -1,6 +1,6 @@
 import { Medal } from "../components/Medal";
-import { t } from "../i18n";
-import { type GameDoc, penaltyOf, places, STALL_PENALTY } from "../model";
+import { shortDuration, t } from "../i18n";
+import { averageWait, type GameDoc, penaltyOf, places, STALL_PENALTY } from "../model";
 import { nameAt } from "./Home";
 
 /** Rounds × players: running total, with bid / tricks won below. 🤖 marks auto-played rounds. */
@@ -15,6 +15,7 @@ export function ScoreSheet({ game }: { game: GameDoc }) {
     game.players.some((player) => autoPlayed(player.uid, result.round)),
   );
   const anyPenalty = game.players.some((player) => penaltyOf(game, player.uid) > 0);
+  const anyWait = game.players.some((player) => averageWait(game, player.uid) !== null);
   return (
     <div className="score-sheet">
       <table>
@@ -69,6 +70,23 @@ export function ScoreSheet({ game }: { game: GameDoc }) {
             </tr>
           ))}
         </tbody>
+        {anyWait && (
+          <tfoot>
+            <tr>
+              <th scope="row" title={t("How long the others waited for each move, on average.")}>
+                {t("Ø wait")}
+              </th>
+              {game.players.map((player) => {
+                const wait = averageWait(game, player.uid);
+                return (
+                  <td key={player.uid}>
+                    {wait === null ? "–" : shortDuration(wait, undefined, true)}
+                  </td>
+                );
+              })}
+            </tr>
+          </tfoot>
+        )}
       </table>
       <p className="hint">
         {t("Small numbers: bid / tricks won")}
