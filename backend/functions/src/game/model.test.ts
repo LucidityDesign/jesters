@@ -15,6 +15,7 @@ import {
   publicPlay,
   secretDoc,
   stateFromSecret,
+  waitsOfMove,
 } from "./model.js";
 
 const uids = ["alice", "bob", "carol"];
@@ -331,5 +332,41 @@ describe("applyQueuedCards", () => {
       random,
     );
     expect(queued).toEqual({});
+  });
+});
+
+describe("waitsOfMove", () => {
+  const at = (ms: number) => ({ toMillis: () => ms }) as unknown as Timestamp;
+  const game = {
+    players: [
+      { uid: "a", name: "Anna" },
+      { uid: "b", name: "Ben" },
+      { uid: "bot-1", name: "Bot", bot: "hard" },
+    ],
+    turnUid: "a",
+    movedAt: at(1_000),
+    version: 7,
+  } as Parameters<typeof waitsOfMove>[0];
+  const move = { byBot: false, forced: false, queuedSeats: [] as number[], now: 61_000 };
+
+  it("counts the time since the last move for a person who moves themselves", () => {
+    expect(waitsOfMove(game, move)).toEqual({ a: { ms: 60_000, moves: 1 } });
+  });
+
+  it("counts a stalled move the others handed to a bot, not auto-play or a forced card", () => {
+    expect(waitsOfMove({ ...game, botMoveVersion: 7 }, { ...move, byBot: true })).toEqual({
+      a: { ms: 60_000, moves: 1 },
+    });
+    expect(waitsOfMove(game, { ...move, byBot: true })).toEqual({});
+    expect(waitsOfMove(game, { ...move, forced: true })).toEqual({});
+  });
+
+  it("counts queued moves as no wait, and nothing for bots or before the first move", () => {
+    expect(waitsOfMove(game, { ...move, queuedSeats: [1, 2] })).toEqual({
+      a: { ms: 60_000, moves: 1 },
+      b: { ms: 0, moves: 1 },
+    });
+    expect(waitsOfMove({ ...game, turnUid: "bot-1" }, move)).toEqual({});
+    expect(waitsOfMove({ ...game, movedAt: undefined }, move)).toEqual({});
   });
 });

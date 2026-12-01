@@ -88,6 +88,12 @@ describe("a complete game through the API", () => {
       expect(result.won.reduce((a, b) => a + b, 0)).toBe(index + 1);
       expect(result.bids.reduce((a, b) => a + b, 0)).not.toBe(index + 1);
     });
+    // How long everyone waited for each person's moves is recorded.
+    const waits = (final as Game & { waits?: Record<string, { ms: number; moves: number }> }).waits;
+    for (const player of players) {
+      expect(waits?.[player.uid]?.moves).toBeGreaterThan(0);
+      expect(waits?.[player.uid]?.ms).toBeGreaterThanOrEqual(0);
+    }
     // The room key is freed when the game ends.
     const newcomer = await newPlayer("Dora");
     expect(await rejection(newcomer.call("joinRoom", { roomKey, name: "Dora" }))).toBe(

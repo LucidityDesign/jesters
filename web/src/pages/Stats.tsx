@@ -1,9 +1,10 @@
 import { Loading, Page } from "../components/Layout";
 import { useEndedGames } from "../hooks";
-import { lang, t } from "../i18n";
+import { lang, shortDuration, t } from "../i18n";
 import {
   averagePlace,
   averagePoints,
+  averageWait,
   byRank,
   computeStats,
   hitRate,
@@ -55,6 +56,7 @@ function MyStats({ me }: { me: Tally }) {
     ],
     [t("Too many tricks"), share(me.over)],
     [t("Too few tricks"), share(me.under)],
+    [t("Average waiting time"), waitText(me)],
   ];
   return (
     <section>
@@ -83,13 +85,13 @@ function Leaderboard({ me, opponents }: { me: Tally; opponents: Opponent[] }) {
       <p className="hint">
         {t(
           "Everyone you have played with, from your games together. You: games you finished ahead of them – behind them.",
-        )}
+        )}{" "}
+        {t("⏱: how long the others waited for each move, on average.")}
       </p>
       <div className="leaderboard-scroll">
         <table className="leaderboard">
           <thead>
             <tr>
-              <th scope="col">#</th>
               <th scope="col">{t("Player")}</th>
               <th scope="col">{t("Games")}</th>
               <th scope="col">{t("Wins")}</th>
@@ -99,21 +101,24 @@ function Leaderboard({ me, opponents }: { me: Tally; opponents: Opponent[] }) {
               <th scope="col">
                 <abbr title={t("Bids made")}>{t("Bids")}</abbr>
               </th>
+              <th scope="col">
+                <abbr title={t("Average waiting time")}>⏱</abbr>
+              </th>
               <th scope="col">{t("You")}</th>
             </tr>
           </thead>
           <tbody>
-            {rows.map((row, index) => {
+            {rows.map((row) => {
               const isMe = row === me;
               const hits = hitRate(row);
               return (
                 <tr key={row.key} className={isMe ? "me" : undefined}>
-                  <td>{index + 1}</td>
                   <th scope="row">{nameOf(row, isMe)}</th>
                   <td>{row.games}</td>
                   <td>{percent.format(winRate(row))}</td>
                   <td>{whole.format(averagePoints(row))}</td>
                   <td>{hits === null ? "–" : percent.format(hits)}</td>
+                  <td>{waitText(row, true)}</td>
                   <td>{"ahead" in row ? versus(row) : ""}</td>
                 </tr>
               );
@@ -134,4 +139,10 @@ function nameOf(row: Tally, isMe: boolean): string {
 /** "3–1": games finished ahead of them – behind them (ties left out). */
 function versus(opponent: Opponent): string {
   return `${opponent.ahead}–${opponent.behind}`;
+}
+
+/** How long the others waited for this person's moves, on average; "–" if unknown. */
+function waitText(row: Tally, oneUnit = false): string {
+  const wait = averageWait(row);
+  return wait === null ? "–" : shortDuration(wait, lang, oneUnit);
 }

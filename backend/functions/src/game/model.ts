@@ -143,6 +143,13 @@ export interface GameDoc extends PublicPlay {
   updatedAt: Timestamp;
   /** When the current player's turn started (for reminders). */
   turnSince: Timestamp | null;
+  /** When the last move was made: the next move's waiting time starts then. */
+  movedAt?: Timestamp;
+  /**
+   * How long the others waited for each person's moves, by uid: the sum (ms) and the number of
+   * moves. Moves a bot made for them don't count, unless the others handed it a stalled move.
+   */
+  waits?: Record<string, WaitTally>;
   /** When the last turn reminder was sent (see notify/reminders.ts). */
   lastReminderAt?: Timestamp;
   /** When each person last made a move here, by uid (see notify/messages.ts). */
@@ -167,6 +174,43 @@ export interface Rematch {
   hostUid: string;
   /** Who went to the new game from this one, the host first. */
   uids: string[];
+}
+
+export interface WaitTally {
+  ms: number;
+  moves: number;
+}
+
+/**
+ * What a move adds to `GameDoc.waits`, by uid. The person whose turn it was waited `now` minus
+ * the last move: when they moved themselves, or when the others handed their stalled move to a
+ * bot. Their own auto-play and the only card the server plays for them don't count. People whose
+ * queued bid or card was placed right after (`queuedSeats`) made no one wait: 0 ms each.
+ */
+export function waitsOfMove(
+  game: Pick<GameDoc, "players" | "turnUid" | "movedAt" | "botMoveVersion" | "version">,
+  {
+    byBot,
+    forced,
+    queuedSeats,
+    now,
+  }: { byBot: boolean; forced: boolean; queuedSeats: number[]; now: number },
+): Record<string, WaitTally> {
+  const waits: Record<string, WaitTally> = {};
+  const add = (uid: string, ms: number) => {
+    const tally = waits[uid] ?? { ms: 0, moves: 0 };
+    waits[uid] = { ms: tally.ms + ms, moves: tally.moves + 1 };
+  };
+  const mover = game.players.find((p) => p.uid === game.turnUid);
+  const stalled = byBot && game.botMoveVersion === game.version;
+  if (mover && !mover.bot && game.movedAt && !forced && (!byBot || stalled)) {
+    add(mover.uid, Math.max(0, now - game.movedAt.toMillis()));
+  }
+  for (const seat of queuedSeats) {
+    const player = game.players[seat];
+    if (player && !player.bot && !player.left) add(player.uid, 0);
+  }
+  return waits;
 }
 
 /** `games/{gameId}/hands/{uid}`: readable only by that player. */
@@ -312,7 +356,8 @@ export function applyQueuedBids(
   playerUids: readonly string[],
   queued: Readonly<Record<string, QueuedBid>>,
   random: RandomInt,
-): { state: GameState; queued: Record<string, QueuedBid> } {
+): { state: GameState; queued: Record<string, QueuedBid>; moved: number[] } {
+  const moved: number[] = [];
   const keep = (s: GameState) =>
     Object.fromEntries(
       Object.entries(queued).filter(([uid, q]) => {
@@ -331,10 +376,11 @@ export function applyQueuedBids(
       left = { ...left, [uid]: { ...q, rejected: true } };
       break;
     }
+    moved.push(next.turn);
     next = result.state;
     left = keep(next);
   }
-  return { state: next, queued: left };
+  return { state: next, queued: left, moved };
 }
 
 /** Whether `seat` may queue a card: during play, before their turn, with `card` in hand. */
@@ -352,7 +398,8 @@ export function applyQueuedCards(
   playerUids: readonly string[],
   queued: Readonly<Record<string, QueuedCard>>,
   random: RandomInt,
-): { state: GameState; queued: Record<string, QueuedCard> } {
+): { state: GameState; queued: Record<string, QueuedCard>; moved: number[] } {
+  const moved: number[] = [];
   let left: Record<string, QueuedCard> = { ...queued };
   const keep = (s: GameState) => {
     left = Object.fromEntries(
@@ -377,23 +424,31 @@ export function applyQueuedCards(
       left = { ...others, [uid]: { ...q, rejected: true } };
       break;
     }
+    moved.push(next.turn);
     left = others;
     next = result.state;
     keep(next);
   }
-  return { state: next, queued: left };
+  return { state: next, queued: left, moved };
 }
 
-/** Places the queued bids, then plays the queued cards, of whoever's turn it comes to be. */
+/**
+ * Places the queued bids, then plays the queued cards, of whoever's turn it comes to be. `moved`
+ * holds the seats that moved this way, in order.
+ */
 export function applyQueued(
   state: GameState,
   playerUids: readonly string[],
   queued: Queued,
   random: RandomInt,
-): { state: GameState; queued: Queued } {
+): { state: GameState; queued: Queued; moved: number[] } {
   const bids = applyQueuedBids(state, playerUids, queued.bids, random);
   const cards = applyQueuedCards(bids.state, playerUids, queued.cards, random);
-  return { state: cards.state, queued: { bids: bids.queued, cards: cards.queued } };
+  return {
+    state: cards.state,
+    queued: { bids: bids.queued, cards: cards.queued },
+    moved: [...bids.moved, ...cards.moved],
+  };
 }
 
 export function secretDoc(state: GameState): SecretDoc {

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { DE, detectLang, duration, translate } from "./i18n";
+import { DE, detectLang, duration, shortDuration, translate } from "./i18n";
 
 /** Every literal passed to t(…), plus the error messages in api.ts. */
 function textsInSource(dir: string): string[] {
@@ -75,5 +75,15 @@ describe("duration", () => {
         time: duration(day, "de"),
       }),
     ).toBe("Mathies hat seit 1 Tag nicht gespielt.");
+  });
+});
+
+describe("shortDuration", () => {
+  it("shows at most two units, or one", () => {
+    expect(shortDuration(45_000, "en")).toBe("45 sec");
+    expect(shortDuration(3 * 60_000 + 20_000, "en")).toBe("3 min");
+    expect(shortDuration(125 * 60_000, "en")).toBe("2 hr 5 min");
+    expect(shortDuration(125 * 60_000, "en", true)).toBe("2 hr");
+    expect(shortDuration(28 * 3_600_000, "de")).toBe("1 Tg. 4 Std.");
   });
 });
